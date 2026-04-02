@@ -1,0 +1,17 @@
+cargo-features = ["edition2024"]
+
+[package]
+name = "vault-program"
+version = "0.1.0"
+edition = "2024"
+
+
+[features]
+bpf-entrypoint = []  # only compile the real entrypoint when building for Solana
+
+[dependencies]
+pinocchio = { version = "0.10.2", features = ["cpi"] }
+pinocchio-system = "0.5.0"
+
+[lib]
+crate-type = ["cdylib", "lib"]  # ← cdylib is required for .so generation
